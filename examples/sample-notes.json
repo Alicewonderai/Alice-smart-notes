@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "title": "Python practice",
+    "body": "Review dictionaries and write a small word counter."
+  },
+  {
+    "id": 2,
+    "title": "Project idea",
+    "body": "Add a Markdown export option to the notes CLI."
+  }
+]
