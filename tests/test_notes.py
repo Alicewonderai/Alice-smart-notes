@@ -35,5 +35,24 @@ class NotesTests(unittest.TestCase):
             add_note(self.path, "  ")
 
 
+    def test_invalid_json_is_rejected(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text("{not valid json", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "not valid JSON"):
+            load_notes(self.path)
+
+    def test_non_list_json_is_rejected(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text('{"title": "not a list"}', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "JSON list"):
+            load_notes(self.path)
+
+    def test_unicode_content_round_trips(self):
+        note = add_note(self.path, "Café 🌷", "こんにちは, Alice!")
+        loaded = load_notes(self.path)
+        self.assertEqual(loaded[0]["title"], note["title"])
+        self.assertEqual(loaded[0]["body"], note["body"])
+
+
 if __name__ == "__main__":
     unittest.main()
